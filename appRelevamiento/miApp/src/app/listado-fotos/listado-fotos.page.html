@@ -1,0 +1,51 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-title class="center-title">FOTOS {{ tipo | uppercase }}</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="verGraficos()">
+        <ion-icon name="bar-chart-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen class="listado-fotos-content" scroll-y="true">
+  <div class="vertical-scroll-container">
+    <ion-card *ngFor="let image of images">
+      <div class="like-button-container" (click)="toggleLike(image)">
+        <ion-icon class="like-button" [name]="getIconName(image)"></ion-icon>
+      </div>
+      <img [src]="image.url" />
+      <ion-card-content>
+        <p>{{ image.user }}</p>
+        <p>Fecha de subida: {{ image.date }}</p>
+        <p>Votos: {{ image.votes }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="images.length === 0" class="empty-message">
+      Cargando imágenes...
+    </div>
+  </div>
+
+  <!-- Botón flotante que cambia entre 'feas' y 'lindas' -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="subirFoto(tipo)">
+      <ion-icon name="camera-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<ion-footer slot="fixed">
+  <ion-toolbar>
+    <ion-buttons class="footer-nav" slot="start">
+      <ion-button (click)="goTo('/home')" fill="clear">
+        <ion-icon name="home-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="goTo('/fotos-usuario')" fill="clear">
+        <ion-icon name="images-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

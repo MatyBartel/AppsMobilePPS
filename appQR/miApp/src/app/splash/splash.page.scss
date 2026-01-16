@@ -1,0 +1,72 @@
+.splash-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #ffffff;
+  overflow: hidden;
+
+  .logo-container {
+    position: absolute;
+    top: 50%;
+    left: 0; /* empieza a la izquierda fuera de pantalla */
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: slideInCenterOut 3.5s ease-in-out forwards;
+  }
+
+  .logo {
+    width: 250 px;
+    height: 250px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    animation: spin 2s linear 1;
+    animation-fill-mode: forwards;
+  }
+
+.app-name {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+  width: 100%;           /* que ocupe todo el ancho del contenedor */
+  text-align: center;    /* opcional, para centrar el texto */
+}
+
+  @keyframes slideInCenterOut {
+    0% {
+      left: -200px;
+      opacity: 0;
+    }
+    30% {
+      left: 50%;
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    70% {
+      left: 50%;
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    100% {
+      left: 110%;
+      opacity: 0;
+      transform: translate(0, -50%);
+    }
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+ion-content.splash-screen {
+  --background: #00351b; // Sobrescribe variable CSS de fondo de Ionic
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.tablaDidactica.prueba",
+  "appName": "Tabla Didactica",
+  "webDir": "www",
+  "server": {
+  "androidScheme": "http"
+  }
+}

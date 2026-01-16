@@ -1,0 +1,25 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-title class="center-title">GRAFICO DE VOTOS</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="volver()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding blue-dark-background">
+  <ion-spinner *ngIf="isLoading"></ion-spinner>
+
+  <div class="content-container" *ngIf="!isLoading">
+    <div class="chart-wrapper">
+      <canvas #pieChart></canvas>
+    </div>
+
+    <div class="selected-image-container" *ngIf="selectedImageUrl">
+      <img [src]="selectedImageUrl" alt="Imagen seleccionada" />
+      <div class="image-name">{{ getImageName(selectedImageUrl) }}</div>
+    </div>
+  </div>
+</ion-content>

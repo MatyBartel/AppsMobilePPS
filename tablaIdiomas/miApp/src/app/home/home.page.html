@@ -1,0 +1,87 @@
+<ion-header class="custom-header">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button id="user-button" fill="clear">
+        <img [src]="avatarUrl" alt="Avatar" class="avatar" />
+        <span class="username">{{ userName }}</span>
+      </ion-button>
+      <ion-popover trigger="user-button" triggerAction="click" side="bottom" alignment="start">
+        <ng-template>
+          <ion-list>
+            <ion-item button (click)="changeAvatar()">
+              <ion-icon name="refresh-circle" slot="start"></ion-icon>
+            </ion-item>
+            <ion-item button (click)="logout()">
+              <ion-icon name="log-out" slot="start"></ion-icon>
+            </ion-item>
+          </ion-list>
+        </ng-template>
+      </ion-popover>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-page">
+  <div class="selectors">
+    <!-- Botón de idioma -->
+    <button class="selector-btn left" id="idiomaSelector">
+      <img [src]="seleccionadoIdioma.img" alt="Idioma seleccionado" />
+    </button>
+
+    <!-- Botón de tema -->
+    <button class="selector-btn right" id="temaSelector">
+      <img [src]="seleccionadoTema.img" alt="Tema seleccionado" />
+    </button>
+  </div>
+
+  <!-- Popover de idiomas -->
+  <ion-popover trigger="idiomaSelector" triggerAction="click">
+    <ng-template>
+      <ion-list>
+        <ion-item
+          *ngFor="let idioma of idiomas"
+          (click)="seleccionarIdioma(idioma); escondePopOver($event)"
+          class="popover-item"
+        >
+        <img [src]="idioma.img" width="45" class="popover-img" />
+        </ion-item>
+      </ion-list>
+    </ng-template>
+  </ion-popover>
+
+<!-- Popover de temas -->
+<ion-popover trigger="temaSelector" triggerAction="click">
+  <ng-template>
+    <ion-list>
+      <ion-item
+        *ngFor="let tema of temas"
+        (click)="seleccionarTema(tema); escondePopOver($event)"
+        class="popover-item"
+      >
+        <img [src]="tema.img" width="45" class="popover-img" />
+      </ion-item>
+    </ion-list>
+  </ng-template>
+</ion-popover>
+
+<!-- Botones según tema -->
+<div class="button-grid">
+  <div *ngFor="let boton of botonesTemaActual; let i = index"
+      class="tema-button"
+      [class.animando]="botonAnimadoIndex === i"
+      (click)="emitirSonido(boton.nombre); activarAnimacion(i)">
+    <img [src]="boton.img" alt="Botón tema" />
+  </div>
+</div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons class="footer-nav" slot="start">
+      <ion-button (click)="goTo('/home')" fill="clear">
+        <ion-icon name="home-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

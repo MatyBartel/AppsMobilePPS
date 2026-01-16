@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>RANKING</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" >
+
+
+  <!-- Selector compacto para dificultad -->
+  <ion-segment [(ngModel)]="nivelSeleccionado" (ionChange)="cargarTopResultados()" color="dark" scrollable>
+
+    <ion-segment-button value="facil" >
+      <ion-label>Fácil</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="medio">
+      <ion-label>Medio</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="dificil">
+      <ion-label>Difícil</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Lista de resultados -->
+  <ion-list *ngIf="resultados.length > 0" class="fondo-rosa">
+    <ion-item *ngFor="let r of resultados; let i = index">
+      <ion-label>
+        <h3 style="font-size: 16px; margin-bottom: 0px;">
+          <ion-icon *ngIf="i === 0" name="trophy" color="warning"></ion-icon>
+          <ion-icon *ngIf="i === 1" name="trophy" color="medium"></ion-icon>
+          <ion-icon *ngIf="i === 2" name="trophy" color="tertiary"></ion-icon>
+          {{ i + 1 }} - {{ r?.email || 'Usuario' }}
+        </h3>
+        <p style="font-size: 14px;">Nivel: {{ r.nivel }} | Tiempo: {{ r.tiempo }}s</p>
+        <small style="font-size: 12px;">{{ r.fecha | date:'short' }}</small>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-text *ngIf="resultados.length === 0" color="medium" class="text-center" style="display:block; margin-top: 16px;">
+    No hay resultados disponibles para este nivel.
+  </ion-text>
+
+<!-- Botón flotante para volver al juego -->
+<ion-button class="boton-flotante" [routerLink]="['/juego']">
+  <ion-icon name="chevron-back"></ion-icon>
+</ion-button>
+</ion-content>

@@ -1,0 +1,60 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <!-- Botón limpiar créditos -->
+    <ion-buttons slot="start">
+      <ion-button class="limpiar-creditos" fill="clear" (click)="limpiarCreditos()">
+        <ion-icon name="trash" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <!-- Usuario -->
+    <ion-buttons slot="end">
+      <ion-button id="user-button" fill="clear">
+        <img [src]="avatarUrl" alt="Avatar" class="avatar" />
+        <span class="username">{{ userName }}</span>
+      </ion-button>
+      <ion-popover trigger="user-button" triggerAction="click" side="bottom" alignment="start">
+        <ng-template>
+          <ion-list>
+            <ion-item button (click)="changeAvatar()">
+              <ion-icon name="refresh-circle" slot="start"></ion-icon>
+              Cambiar avatar
+            </ion-item>
+            <ion-item button (click)="logout()">
+              <ion-icon name="log-out" slot="start"></ion-icon>
+              Cerrar sesión
+            </ion-item>
+          </ion-list>
+        </ng-template>
+      </ion-popover>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="no-scroll" *ngIf="!scan" scroll-y="false">
+  <div class="creditos-wrapper">
+    <div class="creditos-container">
+      <h3>CRÉDITOS</h3>
+      <div class="creditos-valor">{{ creditosTotales }}</div>
+
+      <!-- Mensaje debug -->
+      <div *ngIf="scanResult" class="mensaje-debug">
+        {{ scanResult }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón escanear QR -->
+  <ion-button class="escanear-qr" (click)="startScan()">
+    <ion-icon name="qr-code-outline"></ion-icon>
+  </ion-button>
+</ion-content>
+
+<!-- Escáner activo -->
+<div *ngIf="scan" class="scanner-active">
+  <div class="scanner-overlay">
+    <div class="scanner-viewfinder"></div>
+  </div>
+  <ion-card id="qr_card"></ion-card>
+  <ion-button fill="outline" (click)="toggleFlash()">Flash</ion-button>
+</div>

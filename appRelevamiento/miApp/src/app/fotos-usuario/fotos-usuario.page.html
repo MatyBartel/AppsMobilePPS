@@ -1,0 +1,42 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+    <ion-title class="center-title">TUS FOTOS SUBIDAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="loading" class="ion-padding">
+  <div class="spinner-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando tus fotos...</p>
+  </div>
+</ion-content>
+
+<ion-content *ngIf="!loading">
+  <div class="photo-card">
+    <ion-card *ngFor="let photo of userPhotos">
+      <img [src]="photo.url" />
+      <ion-card-content>
+        <p>Fecha: {{ photo.date }}</p>
+        <p>Tipo: {{ photo.bucket }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="userPhotos.length === 0" class="empty-message">
+    No has subido fotos todavía.
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons class="footer-nav" slot="start">
+      <ion-button (click)="goTo('/home')" fill="clear">
+        <ion-icon name="home-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="goTo('/fotos-usuario')" fill="clear">
+        <ion-icon name="images-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

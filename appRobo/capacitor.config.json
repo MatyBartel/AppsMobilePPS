@@ -1,0 +1,8 @@
+{
+  "appId": "com.alarmaRobo.prueba",
+  "appName": "Alarma de Robo",
+  "webDir": "www",
+  "server": {
+  "androidScheme": "http"
+  }
+}

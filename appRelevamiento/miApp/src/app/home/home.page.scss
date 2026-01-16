@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&display=swap');
+
+.custom-header {
+  ion-toolbar {
+    --padding-top: 40px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 100px; 
+  }
+}
+
+ion-content.home-content {
+    --background: #597da3;
+}
+
+ion-toolbar {
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+  margin-right: 8px; 
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding-top: 80px;
+  overflow: hidden;
+
+  .dashboard-title {
+    font-family: 'Alata', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #ffffff;
+    padding-left: 20px;
+    text-align: left;
+    margin-bottom: 16px;
+    margin-top: 20px;
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 0 16px;
+
+  ion-card {
+    ion-icon {
+      color: #3880ff;
+      margin-bottom: 4px;
+    }
+
+    ion-card-title {
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    ion-card-content {
+      font-size: 14px;
+      color: #444;
+    }
+  }
+}
+
+ion-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.home-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  
+
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    margin-left: 5px;
+  }
+
+  .category-button {
+    position: relative;
+    height: 320px; // aumentás el alto del botón
+    font-size: 36px; // aumentás el tamaño del texto
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-weight: bold;
+    overflow: hidden;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    span {
+      z-index: 2;
+    }
+
+    .background-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.4;
+      z-index: 1;
+    }
+  }
+
+  .ugly, .pretty {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 280px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 36px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: center;
+
+  .background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover; // ✅ Esto cubre todo el botón
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.25;
+  }
+
+  }
+
+  .ugly {
+    background-color: #e74d3cb0;
+
+    .background-image {
+      background-image: url('https://efnwepgoshsrsllytssj.supabase.co/storage/v1/object/public/imagenes//edificioFeo.jpg');
+    }
+  }
+
+  .pretty {
+    background-color: #2ecc70a7;
+
+    .background-image {
+      background-image: url('https://efnwepgoshsrsllytssj.supabase.co/storage/v1/object/public/imagenes//edificioLindo.jpg');
+    }
+  }
+}

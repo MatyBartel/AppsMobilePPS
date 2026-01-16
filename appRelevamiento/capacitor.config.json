@@ -1,0 +1,8 @@
+{
+  "appId": "com.matias.prueba",
+  "appName": "Relevamiento Visual",
+  "webDir": "www",
+  "server": {
+  "androidScheme": "http"
+  }
+}

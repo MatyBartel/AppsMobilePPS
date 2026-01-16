@@ -1,0 +1,128 @@
+.listado-fotos-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  --background: #597da3;
+  .vertical-scroll-container {
+    display: flex;
+    flex: 1;
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 12px 60px 12px;
+    overflow-y: auto;
+    padding-bottom: 90px;
+    background: transparent;
+}
+
+ion-card {
+  margin: 0;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+
+img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+ ion-card-content {
+    text-align: center;
+    font-weight: bold;
+  }
+
+   .like-button-container {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background-color: rgba(255, 255, 255, 0.8);  // Fondo blanco semitransparente
+    border-radius: 50%;
+    padding: 15px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+    .like-button {
+    color: #ff4081;  // Color del icono de "like"
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+      transform: scale(1.2);  // Efecto de hover, hace que el icono se agrande un poco
+    }
+  }
+
+  .empty-message {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 1.2rem;
+    color: rgb(255, 255, 255);
+  }
+}
+ion-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+    .custom-header {
+    ion-toolbar {
+      --padding-top: 80px; /* Esto baja más el título */
+        --padding-start: 16px;
+        --padding-end: 16px;
+      --min-height: 120px; /* Aumenta el tamaño del header */
+    }
+  }
+  
+  .center-title {
+    text-align: center; /* Centra el texto */
+  }
+
+    img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  
+  .empty-message {
+    text-align: center;
+    padding: 2rem;
+    font-size: 1.2rem;
+    color: gray;
+  }
+
+ion-fab {
+  bottom: 70px;
+  right: 16px;
+  z-index: 100;
+
+  ion-fab-button {
+    --background: #3880ff; // Color del botón
+    --color: white;
+    --border-radius: 50%; // Asegura forma circular
+    padding: 0;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+  }
+
+  ion-icon {
+    font-size: 24px;
+  }
+}

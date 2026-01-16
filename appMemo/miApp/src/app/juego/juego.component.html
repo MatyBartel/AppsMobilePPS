@@ -1,0 +1,71 @@
+<ion-header class="custom-header">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button id="user-button" fill="clear">
+        <img [src]="avatarUrl" alt="Avatar" class="avatar" />
+        <span class="username">{{ userName }}</span>
+      </ion-button>
+      <ion-popover trigger="user-button" triggerAction="click" side="bottom" alignment="start">
+        <ng-template>
+          <ion-list>
+            <ion-item button (click)="changeAvatar()">
+              <ion-icon name="refresh-circle" slot="start"></ion-icon>
+              Cambiar imagen
+            </ion-item>
+            <ion-item button (click)="logout()">
+              <ion-icon name="log-out" slot="start"></ion-icon>
+              Cerrar sesión
+            </ion-item>
+          </ion-list>
+        </ng-template>
+      </ion-popover>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="!nivel" class="centered">
+    <ion-button expand="block" color="dark" (click)="elegirNivel('facil')">Fácil😄</ion-button>
+    <ion-button expand="block" color="dark" (click)="elegirNivel('medio')">Medio🔥</ion-button>
+    <ion-button expand="block" color="dark" (click)="elegirNivel('dificil')">Difícil😈</ion-button>
+  </div>
+
+  <div *ngIf="nivel" class="juego-grid">
+    <div class="timer">⏱️ {{tiempo}} segundos</div>
+      <div
+        [ngStyle]="{ 'grid-template-columns': columnasGrid }"
+        [ngClass]="{
+          'grid': true,
+          'gapFacil': nivel === 'facil',
+          'gapMedio': nivel === 'medio',
+          'gapDificil': nivel === 'dificil'
+        }">
+    <div 
+      class="carta"
+      *ngFor="let carta of cartas"
+      [class.descubierta]="carta.descubierta || carta.emparejada"
+      (click)="seleccionarCarta(carta)">
+      <div class="contenido">
+        {{ (carta.descubierta || carta.emparejada) ? carta.valor : '❓' }}
+      </div>
+    </div>
+  </div>
+
+  </div>
+</ion-content>
+<!-- Botón de trofeo abajo a la derecha -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons class="footer-nav" slot="primary">
+      <ion-button (click)="reiniciarJuego()" fill="clear">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </ion-button>
+      <ion-button [routerLink]="['/resultados']" fill="clear">
+        <ion-icon name="trophy-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

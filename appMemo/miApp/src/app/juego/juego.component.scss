@@ -1,0 +1,151 @@
+ion-content{
+  --background: linear-gradient(to bottom right, #530101, #af0000);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.timer {
+  font-size: 20px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80%;
+  text-align: center;
+  color: white;
+  margin-top: 20px;
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  ion-button {
+    margin-bottom: 10px;
+    width: 100%;
+    height: 100%;
+    font-size: 25px;
+  }
+}
+.grid {
+  display: grid;
+  justify-content: center;
+  margin-top: 20px;
+  width: 100%;
+  height: 100%; // ocupar el alto
+}
+
+.gapFacil {
+  gap: 4px;
+}
+
+.gapMedio {
+  gap: 4px;
+
+  .carta {
+    max-height: 120px; // más chica para medio
+    font-size: 4.2rem; // emoji más chico
+  }
+}
+
+
+
+.gapDificil {
+  gap: 2px;
+  .carta {
+    max-height: 150px; // más chica para medio
+    font-size: 3.5rem; // emoji más chico
+  }
+}
+
+
+.carta {
+  background: #ffffff;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 2; // más altas
+  font-size: 4rem; // emoji más grande
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px;
+  width: 100%;
+  max-height: 200px; // altura mínima más grande
+  transition: background 0.3s ease, transform 0.2s;
+
+  &.descubierta {
+    background-color: #ff9898;
+  }
+
+  &:not(.descubierta):hover {
+    transform: scale(1.05);
+  }
+
+  .contenido {
+    user-select: none;
+  }
+}
+
+.grid.gapFacilMedio .carta {
+  max-height: 120px; // más chica que antes
+  font-size: 3.2rem; // emoji un poco más chico
+}
+
+
+/* === HEADER === */
+.custom-header {
+  ion-toolbar {
+    --padding-top: 40px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 100px;
+  }
+}
+
+ion-toolbar {
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+  margin-right: 8px;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: #040000;
+}
+
+
+ion-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+
+
+  ion-icon {
+    font-size: 24px;
+    color: #ff0000;
+  }
+}

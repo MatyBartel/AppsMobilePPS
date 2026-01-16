@@ -1,0 +1,107 @@
+ion-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  gap: 4px; /* si querés que los botones estén más pegados */
+}
+
+.custom-header {
+  ion-toolbar {
+    --padding-top: 40px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 100px;
+  }
+}
+
+ion-toolbar {
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+  margin-right: 8px;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.photo-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  gap: 8px;                  /* espacio reducido entre fotos */
+  padding: 8px 12px 90px 12px; /* padding con espacio solo abajo para scroll */
+  background: transparent;
+}
+
+
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: white;
+  
+  ion-spinner {
+    color: white;
+  }
+}
+
+ion-card {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+
+.listado-fotos-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 2px;      
+  padding: 0;
+}
+
+ion-content {
+  --background: #597da3;
+}
+
+
+img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0;
+}
+
+ion-card-content {
+  text-align: center;
+  font-weight: bold;
+  padding: 8px;
+  margin: 0;
+}
+
+p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+}

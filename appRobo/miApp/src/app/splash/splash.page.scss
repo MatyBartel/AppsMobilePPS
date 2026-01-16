@@ -1,0 +1,100 @@
+.splash-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #000;
+  overflow: hidden;
+
+  /* Logo: baja y se detiene en el centro */
+.logo-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;  
+  height: 300px;  /* para que el contenedor tenga altura igual a la imagen */
+  animation: dropAndSettle 1.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  text-align: center;
+
+  .logo {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    animation: spin 2s linear 1;
+    animation-fill-mode: forwards;
+    display: block;
+  }
+
+  .app-name {
+    position: absolute;
+    bottom: 10px;    /* un poco arriba del borde inferior */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    margin: 0;
+    color: rgb(0, 0, 0);    /* para que se vea sobre la imagen oscura */
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'UnifrakturCook', cursive;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);  /* para mejorar visibilidad */
+    opacity: 0;
+    animation:
+      fadeIn 1s ease 1.6s forwards,
+      fadeOut 1s ease 4s forwards;
+    z-index: 10;
+  }
+}
+}
+/* Animaciones */
+@keyframes dropAndSettle {
+  0% {
+    top: -200px;
+    opacity: 0;
+  }
+  70% {
+    top: 50%;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-60%);
+  }
+  85% {
+    top: 52%;
+    transform: translateX(-50%) translateY(-55%);
+  }
+  100% {
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+ion-content.splash-screen {
+  --background: #121212; // Sobrescribe variable CSS de fondo de Ionic
+}

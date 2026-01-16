@@ -1,0 +1,79 @@
+    .custom-header {
+    ion-toolbar {
+      --padding-top: 80px; /* Esto baja más el título */
+        --padding-start: 16px;
+        --padding-end: 16px;
+      --min-height: 120px; /* Aumenta el tamaño del header */
+    }
+  }
+  
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;  /* para que el contenido empiece desde arriba */
+  height: calc(100vh - 60px);   /* altura total menos la del header */
+  padding: 12px;
+  gap: 20px;
+  background: rgba(0, 0, 0, 0.05);
+  overflow-y: auto;
+}
+
+.chart-wrapper {
+  width: 100%;
+  max-width: 400px;
+  max-height: 400px;
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.85); /* fondo blanco semi-transparente */
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.blue-dark-background {
+  --background: #597da3;
+  color: #eee;
+}
+
+canvas {
+  width: 100% !important;
+  height: 300px !important;
+  max-width: 400px;
+}
+
+.selected-image-container {
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+  padding: 12px; /* agrega un poco de espacio interno */
+  z-index: 2;
+  background: rgba(30, 30, 30, 0.9); /* fondo oscuro semitransparente */
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  color: #eee;
+
+  img {
+    max-width: 90%;        /* achica la imagen un poco */
+    max-height: 200px;     /* reduce altura máxima */
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px auto; /* margen abajo para separar del nombre */
+  }
+
+  .image-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    word-break: break-word;
+    color: #f0f0f0;
+    margin-bottom: 8px; /* espacio debajo del nombre */
+  }
+}
+
+ion-spinner {
+  display: block;
+  margin: 50% auto;
+}

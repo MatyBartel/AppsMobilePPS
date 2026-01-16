@@ -1,0 +1,8 @@
+{
+  "appId": "com.Carga.Credito",
+  "appName": "Carga Credito",
+  "webDir": "www",
+  "server": {
+  "androidScheme": "http"
+  }
+}

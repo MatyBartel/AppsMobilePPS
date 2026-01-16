@@ -1,0 +1,175 @@
+/* === HEADER === */
+.custom-header {
+  ion-toolbar {
+    --padding-top: 40px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 100px;
+    background-color: #003404;
+    color: white;
+  }
+}
+
+/* Fondo general */
+ion-content {
+  --background: #003404;
+  --color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+ion-content.no-scroll {
+  --background: #003404;
+  --color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  overflow: hidden !important;
+  position: relative;
+}
+
+/* Título "CRÉDITOS" */
+.creditos-container h3 {
+  font-size: 36px;
+  color: #ffffff;
+  margin-bottom: 10px;
+  margin-top: 0; /* Quitamos el margin-top negativo */
+  text-align: center;
+}
+
+/* Valor de créditos */
+.creditos-valor {
+  font-size: 150px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* Contenedor principal */
+.creditos-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.creditos-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 100px); /* 100vh menos la altura del header */
+  width: 100%;
+  padding: 0 16px;
+}
+
+/* Botón flotante de escaneo QR */
+ion-button.escanear-qr {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  --background: #ffffff;
+  --color: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+ion-button.escanear-qr ion-icon {
+  font-size: 48px;
+  color: #000000 !important;
+}
+
+/* Botón de limpiar créditos */
+ion-button.limpiar-creditos {
+  --background: rgb(0, 0, 0);
+  --color: rgb(255, 255, 255);
+}
+
+ion-button.limpiar-creditos ion-icon {
+  color: rgb(255, 255, 255) !important;
+  font-size: 24px;
+}
+
+/* Avatar usuario */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  object-fit: cover;
+  margin-right: 8px;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(75, 75, 75);
+}
+
+/* Mensaje debug */
+.mensaje-debug {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background-color: #f8f3f3;
+  color: #000000;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  max-width: 360px; /* Antes era 300px */
+  text-align: center;
+}
+/* Vista escáner */
+.scanner-active {
+  background: transparent !important;
+}
+
+.scanner-active ion-content {
+  background: transparent !important;
+}
+
+html,
+body,
+ion-app,
+ion-content {
+  background-color: transparent !important;
+  overflow: hidden;
+}
+
+.scanner-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.scanner-viewfinder {
+  width: 20rem;
+  height: 20rem;
+  border: 4px solid #40e014;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #40e014;
+  background-color: transparent;
+}
+
+/* Global */
+html, body, ion-app {
+  height: 100%;
+  overflow: hidden !important;
+}

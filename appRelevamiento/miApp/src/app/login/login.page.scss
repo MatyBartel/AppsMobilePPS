@@ -1,0 +1,93 @@
+    .login-page {
+        --background: linear-gradient(120deg, #6a11cb, #2575fc);
+    
+        .center-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        }
+    
+        .login-container {
+        max-width: 400px;
+        width: 90%;
+        background: #ffffff;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        }
+    
+        ion-item {
+        --background: #f9f9f9;
+        --border-radius: 8px;
+        margin-bottom: 1.5rem;
+        ion-icon {
+            color: #000;
+        }
+        }
+    
+        ion-label,
+        ion-input {
+        --color: #333333;
+        font-weight: 400;
+        }
+    
+        ion-button {
+        margin-top: 1.5rem;
+        --background: #2575fc;
+        --color: #ffffff;
+        font-weight: bold;
+        border-radius: 8px;
+        }
+    
+        .error-message {
+        color: #ff4d4d;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        }
+
+            .register-link {
+                text-align: center;
+                margin-top: 1.5rem;
+                font-size: 0.9rem;
+                color: #000000;
+            
+                a {
+                color: #2b00ff;
+                font-weight: bold;
+                cursor: pointer;
+                margin-left: 5px;
+                }
+            }
+            .quick-access {
+                display: flex; /* Mantiene los botones en una sola línea */
+                justify-content: center; /* Centra los botones horizontalmente */
+                align-items: center; /* Centra los botones verticalmente */
+                gap: 0.5rem; /* Espacio entre los botones */
+                margin: 1rem 0; /* Margen superior e inferior */
+                ion-button {
+                    --border-color: #000000; /* Elimina el color del borde */
+                  --border-radius: 18px; /* Bordes redondeados */
+                  font-size: 0.55rem; /* Tamaño adecuado del texto */
+                  width: auto; /* Ajusta el tamaño dinámicamente */
+                  --background: #000000; /* Fondo azul para visibilidad */
+                  --color: #ffffff; /* Texto blanco */
+                }
+            }
+
+            .welcome-title {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: 2rem;
+                font-weight: 600;
+                color: #2575fc;
+                margin-bottom: 0.2rem;
+                letter-spacing: 1px;
+            }
+            .login-subtitle {
+                font-size: 1.2rem;
+                color: #666;
+                font-weight: 400;
+                margin-bottom: 1.5rem;
+            }
+        }

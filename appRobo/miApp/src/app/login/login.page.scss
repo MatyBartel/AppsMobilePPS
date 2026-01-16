@@ -1,0 +1,93 @@
+.login-page {
+  --background: #303030;
+  color: #000;
+
+  .center-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 1rem;
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 380px;
+    background: #c9c9c9;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .welcome-title {
+    font-family: Impact, sans-serif;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .login-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  ion-item {
+    --background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+
+    ion-icon {
+      color: #444;
+    }
+  }
+
+  ion-label {
+    color: #666;
+  }
+
+  ion-input {
+    color: #000;
+  }
+
+  ion-button[type='submit'] {
+    --background: #000;
+    --color: #fff;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 1rem;
+  }
+
+  .error-message {
+    color: #e53935;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .register-link {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+
+    a {
+      color: #007aff;
+      cursor: pointer;
+    }
+  }
+
+  .quick-access-container {
+    margin-top: 2rem;
+  }
+
+ion-popover {
+  ion-item {
+    transition: background 0.2s ease;
+    
+      &:hover {
+        background: #f1f1f1;
+      }
+      }
+    }
+      ion-icon {
+        color: #444;
+      }
+    }

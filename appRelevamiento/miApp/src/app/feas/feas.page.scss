@@ -1,0 +1,36 @@
+.spinner-container, .success-container {
+  background-color: #000000;
+  height: 100%;
+  width: 100%;
+  position: fixed; 
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loading-text {
+  color: #ffffff;
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  user-select: none;
+}
+
+.success-container .icon.success {
+  font-size: 72px;
+  color: #4caf50; // verde éxito
+  margin-bottom: 20px;
+}
+
+.success-text {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  user-select: none;
+  padding: 0 20px; /* para que no quede pegado a los bordes */
+}

@@ -1,0 +1,52 @@
+<ion-content class="login-page">
+  <div class="center-wrapper">
+    <div class="login-container">
+      <h1 class="welcome-title">¡Bienvenido!</h1>
+      <h2 class="login-subtitle">Inicia sesión</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <ion-item>
+          <ion-icon slot="start" name="mail-outline"></ion-icon>
+          <ion-label position="floating">Correo electrónico</ion-label>
+          <ion-input type="email" formControlName="email"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input type="password" formControlName="password"></ion-input>
+        </ion-item>
+
+        <!-- Accesos rápidos por fuera del formulario -->
+        <div class="quick-access-container">
+          <h3 class="quick-access-title">ACCESOS RÁPIDOS</h3>
+          <div class="quick-access">
+            <ion-button shape="round" (click)="autofill('admin')">
+              <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+              Admin
+            </ion-button>
+        
+            <ion-button shape="round" (click)="autofill('user')">
+              <ion-icon name="person-outline" slot="start"></ion-icon>
+              Usuario
+            </ion-button>
+        
+            <ion-button shape="round" (click)="autofill('guest')">
+              <ion-icon name="walk-outline" slot="start"></ion-icon>
+              Invitado
+            </ion-button>
+          </div>
+        </div>
+        <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <ion-button expand="block" type="submit" [disabled]="loginForm.invalid">
+          INGRESAR
+        </ion-button>
+
+        <div class="register-link">
+          ¿No tenés cuenta? <a (click)="goToRegister()">Registrate</a>
+        </div>
+      </form>
+      
+    </div>
+  </div>
+</ion-content>

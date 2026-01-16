@@ -1,0 +1,195 @@
+/* === HEADER === */
+.custom-header {
+  ion-toolbar {
+    --padding-top: 40px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 100px;
+  }
+}
+
+ion-toolbar {
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-content {
+  --background: #ffe0b2; /* Naranja claro */
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+  margin-right: 8px;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* === SELECTORES (BOTONES SUPERIORES) === */
+.selectors {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+ion-popover {
+  --width: auto;  /* Ajuste automático al contenido */
+  --max-width: 100px;  /* Establece un ancho máximo adecuado */
+  --min-width: 60px;   /* Establece un ancho mínimo */
+  --padding: 0;  /* Eliminar el relleno interno por defecto */
+  --border-radius: 10px; /* Opcional: redondear las esquinas */
+}
+
+/* Estilo para cada item dentro del popover */
+.popover-item {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centra la imagen */
+  padding: 0;  /* Eliminar padding extra */
+  height: auto; /* Ajusta la altura automáticamente */
+}
+
+/* Estilo para las imágenes dentro del popover */
+.popover-img {
+  width: 45px;
+  height: auto;
+  object-fit: cover;  /* Asegura que la imagen no se deforme */
+  margin: 0;  /* Eliminar margen si es necesario */
+  display: block; /* Asegura que la imagen ocupe su propio espacio sin afectar el contenedor */
+}
+
+.selector-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  background-color: #ffffffcc;
+  cursor: pointer;
+  img {
+    width: 60px;
+    height: 40px;
+  }
+}
+
+.left {
+  align-self: flex-start;
+}
+
+.right {
+  align-self: flex-start;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* === CONTENIDO PRINCIPAL === */
+.home-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding-top: 100px;
+  overflow: hidden;
+
+  .dashboard-title {
+    font-family: 'Alata', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #1a1a1a;
+    padding-left: 20px;
+    text-align: left;
+    margin-top: 20px;
+
+  }
+}
+
+.home-page {
+  padding-top: 60px;
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); // columnas adaptables
+  gap: 0.5rem;
+  padding: 10px;
+  justify-items: center;
+  padding-top: 85px;
+
+
+  .tema-button {
+    width: 100%;
+    max-width: 220px; // tamaño máximo de cada botón
+    aspect-ratio: 1 / 1; // mantiene proporción cuadrada
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffffcc;
+    border-radius: 15px;
+    transition: transform 0.25s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+    &.animando {
+      transform: scale(1.15);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+
+    &:active img {
+      transform: scale(0.95);
+    }
+  }
+}
+}
+
+
+/* === FOOTER === */
+ion-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+/* === RESPONSIVE PARA HORIZONTAL === */
+@media screen and (orientation: landscape) {
+  .home-page {
+    .button-grid {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      padding: 0.5rem;
+      gap: 0.5rem;
+      margin-top: 4.5rem;
+    }
+
+    .tema-button img {
+      width: 75px;
+      height: 75px;
+    }
+  }
+}

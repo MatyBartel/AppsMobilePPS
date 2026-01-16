@@ -1,0 +1,11 @@
+<ion-content>
+  <div class="spinner-container" *ngIf="uploading">
+    <ion-spinner name="crescent" color="light"></ion-spinner>
+    <p class="loading-text">Cargando...</p>
+  </div>
+
+  <div class="success-container" *ngIf="!uploading && uploaded">
+    <ion-icon name="checkmark-circle-outline" class="icon success"></ion-icon>
+    <p class="success-text">¡Foto subida correctamente!</p>
+  </div>
+</ion-content>

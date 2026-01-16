@@ -1,0 +1,56 @@
+<ion-header class="custom-header">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet" />
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button id="user-button" fill="clear">
+        <img [src]="avatarUrl" alt="Avatar" class="avatar" />
+        <span class="username">{{ userName }}</span>
+      </ion-button>
+      <ion-popover trigger="user-button" triggerAction="click" side="bottom" alignment="start">
+        <ng-template>
+          <ion-list>
+            <ion-item button (click)="changeAvatar()">
+              <ion-icon name="refresh-circle" slot="start"></ion-icon>
+              <ion-label>Cambiar avatar</ion-label>
+            </ion-item>
+            <ion-item button (click)="logout()">
+              <ion-icon name="log-out" slot="start"></ion-icon>
+              <ion-label>Cerrar sesión</ion-label>
+            </ion-item>
+          </ion-list>
+        </ng-template>
+      </ion-popover>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Contenedor centrado con botón de alarma -->
+  <div class="alarm-container">
+    <ion-button
+      class="alarm-button"
+      expand="block"
+      [color]="alarmaActiva ? 'danger' : 'success'"
+      (click)="alternarAlarma()"
+    >
+      <ion-icon slot="start" [name]="alarmaActiva ? 'lock-closed' : 'lock-open'"></ion-icon>
+      {{ alarmaActiva ? 'Desactivar Alarma' : 'Activar Alarma' }}
+    </ion-button>
+  </div>
+
+  <!-- Modal de ingreso de contraseña -->
+  <div *ngIf="mostrarModalPassword" class="modal-password-backdrop">
+    <div class="modal-password">
+      <h2>Ingrese contraseña para desactivar</h2>
+      <ion-input
+        type="password"
+        [(ngModel)]="passwordInput"
+        placeholder="Contraseña"
+        autofocus
+      ></ion-input>
+      <p class="error-message" *ngIf="mensajeErrorPassword">{{ mensajeErrorPassword }}</p>
+      <ion-button expand="full" (click)="verificarPassword()">Aceptar</ion-button>
+      <ion-button expand="full" fill="clear" (click)="mostrarModalPassword = false">Cancelar</ion-button>
+    </div>
+  </div>
+</ion-content>

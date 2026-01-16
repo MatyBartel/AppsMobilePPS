@@ -1,0 +1,55 @@
+<ion-header class="custom-header">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button id="user-button" fill="clear">
+        <img [src]="avatarUrl" alt="Avatar" class="avatar" />
+        <span class="username">{{ userName }}</span>
+      </ion-button>
+      <ion-popover trigger="user-button" triggerAction="click" side="bottom" alignment="start">
+        <ng-template>
+          <ion-list>
+            <ion-item button (click)="changeAvatar()">
+              <ion-icon name="refresh-circle" slot="start"></ion-icon>
+              Cambiar imagen
+            </ion-item>
+            <ion-item button (click)="logout()">
+              <ion-icon name="log-out" slot="start"></ion-icon>
+              Cerrar sesión
+            </ion-item>
+          </ion-list>
+        </ng-template>
+      </ion-popover>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content" scroll-y="false">
+  <div class="dashboard-title">Seleccioná una opción:</div>
+
+  <div class="button-container">
+    <button class="category-button ugly" (click)="goTo('listado/feas')">
+      <div class="background-image"></div>
+      <span>Cosas Feas</span>
+    </button>
+
+    <button class="category-button pretty" (click)="goTo('listado/lindas')">
+      <div class="background-image"></div>
+      <span>Cosas Lindas</span>
+    </button>
+  </div>
+</ion-content>
+
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons class="footer-nav" slot="start">
+      <ion-button (click)="goTo('/home')" fill="clear">
+        <ion-icon name="home-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="goTo('/fotos-usuario')" fill="clear">
+        <ion-icon name="images-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

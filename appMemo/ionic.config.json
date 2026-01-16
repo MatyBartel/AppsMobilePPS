@@ -1,0 +1,7 @@
+{
+  "name": "appRelevamiento",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

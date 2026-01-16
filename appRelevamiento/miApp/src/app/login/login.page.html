@@ -1,0 +1,47 @@
+<ion-content class="login-page">
+  <div class="center-wrapper">
+    <div class="login-container">
+      <h1 class="welcome-title">¡BIENVENIDO!</h1>
+      <h2 class="login-subtitle">INICIA SESIÓN</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <ion-item>
+          <ion-icon slot="start" name="mail-outline"></ion-icon>
+          <ion-label position="floating">Correo electrónico</ion-label>
+          <ion-input type="email" formControlName="email"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input type="password" formControlName="password"></ion-input>
+        </ion-item>
+
+        <div class="quick-access">
+          <ion-button fill="outline" shape="round" (click)="autofill('admin')">
+            <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+            Admin
+          </ion-button>
+        
+          <ion-button fill="outline" shape="round" (click)="autofill('user')">
+            <ion-icon name="person-outline" slot="start"></ion-icon>
+            Usuario
+          </ion-button>
+        
+          <ion-button fill="outline" shape="round" (click)="autofill('guest')">
+            <ion-icon name="walk-outline" slot="start"></ion-icon>
+            Invitado
+          </ion-button>
+        </div>
+
+        <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+        <ion-button expand="block" type="submit" [disabled]="loginForm.invalid">
+          INGRESAR
+        </ion-button>
+        <div class="register-link">
+          ¿No tenés cuenta?
+          <a (click)="goToRegister()">Registrate</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</ion-content>
